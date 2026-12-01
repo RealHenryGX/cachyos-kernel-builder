@@ -15,7 +15,12 @@ grep -Eq '^[[:space:]]*"config"[[:space:]]*$' PKGBUILD
 sed -i '/^[[:space:]]*"config"[[:space:]]*$/a\    "0002-iwlwifi-disable-lar.patch"' PKGBUILD
 _localmodcfg=yes _localmodcfg_path="$target_modules" \
   env -u CI -u GITHUB_RUN_ID makepkg --skipchecksums --syncdeps --noconfirm --needed
-cp -a "$source_dir/linux-cachyos/config" "$output_dir/kernel.config"
+kernel_config="$source_dir/linux-cachyos/src/linux-cachyos/config"
+if [[ ! -f "$kernel_config" ]]; then
+  kernel_config=$(find "$source_dir/linux-cachyos/src" -type f -name config -print -quit)
+fi
+[[ -n "$kernel_config" && -f "$kernel_config" ]]
+cp -a "$kernel_config" "$output_dir/kernel.config"
 cp -a ./*.pkg.tar.* "$output_dir/packages/"
 sha256sum "$output_dir/packages"/* > "$output_dir/packages/SHA256SUMS"
 
