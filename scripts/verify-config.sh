@@ -28,4 +28,11 @@ if grep -Fxq '# CONFIG_IMA_SECURE_AND_OR_TRUSTED_BOOT is not set' "$config_file"
   exit 1
 fi
 
+for setting in CONFIG_CFG80211 CONFIG_MAC80211 CONFIG_IWLWIFI; do
+  if ! grep -Eq "^${setting}=(m|y)$" "$config_file"; then
+    printf 'required wireless setting is missing: %s\n' "$setting" >&2
+    exit 1
+  fi
+done
+
 printf 'kernel configuration passed IMA checks: %s\n' "$config_file"
