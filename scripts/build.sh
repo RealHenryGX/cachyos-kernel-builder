@@ -21,7 +21,8 @@ kernel_config=$(find "$source_dir/linux-cachyos/pkg" -type f -path '*/usr/lib/mo
 cp -a "$kernel_config" "$output_dir/kernel.config"
 cp -a ./*.pkg.tar.* "$output_dir/packages/"
 kernel_package=$(printf '%s\n' "$output_dir"/packages/linux-cachyos-*.pkg.tar.* | head -n 1)
-tar --zstd -tf "$kernel_package" | grep -Eq '/kernel/drivers/md/dm-integrity\.ko\.(zst|xz|gz)$'
+package_listing=$(tar --zstd -tf "$kernel_package")
+grep -Eq '/kernel/drivers/md/dm-integrity\.ko\.(zst|xz|gz)$' <<<"$package_listing"
 (
   cd "$output_dir/packages"
   sha256sum ./*.pkg.tar.* > SHA256SUMS
