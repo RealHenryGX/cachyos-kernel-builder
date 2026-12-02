@@ -6,6 +6,7 @@ source_dir=${1:?usage: build.sh SOURCE_DIR}
 output_dir=${2:-"$root_dir/artifacts"}
 
 mkdir -p "$output_dir/packages"
+source_dir=$(cd "$source_dir" && pwd)
 output_dir=$(cd "$output_dir" && pwd)
 cd "$source_dir/linux-cachyos"
 target_modules="$output_dir/target.modules"
