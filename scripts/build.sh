@@ -20,6 +20,9 @@ kernel_config=$(find "$source_dir/linux-cachyos/pkg" -type f -path '*/usr/lib/mo
 [[ -n "$kernel_config" && -f "$kernel_config" ]]
 cp -a "$kernel_config" "$output_dir/kernel.config"
 cp -a ./*.pkg.tar.* "$output_dir/packages/"
-sha256sum "$output_dir/packages"/* > "$output_dir/packages/SHA256SUMS"
+(
+  cd "$output_dir/packages"
+  sha256sum ./*.pkg.tar.* > SHA256SUMS
+)
 
 printf 'packages written to %s\n' "$output_dir/packages"
