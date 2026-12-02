@@ -35,4 +35,9 @@ for setting in CONFIG_CFG80211 CONFIG_MAC80211 CONFIG_IWLWIFI; do
   fi
 done
 
+if ! grep -Eq '^CONFIG_DM_INTEGRITY=m$' "$config_file"; then
+  printf 'required dm-integrity setting is missing: CONFIG_DM_INTEGRITY=m\n' >&2
+  exit 1
+fi
+
 printf 'kernel configuration passed IMA checks: %s\n' "$config_file"
